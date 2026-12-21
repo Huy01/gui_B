@@ -7,9 +7,9 @@
    ====================================================================== */
 window.NOI_DUNG = {
 
-  // Nhạc nền (tuỳ chọn): chép file nhạc vào cùng thư mục với index.html rồi ghi đúng tên file vào đây.
+  // Nhạc nền (tuỳ chọn): dùng đường dẫn tương đối, ví dụ music/ten-file.mp3.
   // Không có file nhạc thì nút Nhạc tự ẩn. Nếu bạn để nguyên, trang tự tìm file tên nhac-giang-sinh.mp3
-  nhac: "/music/TikTokPlusPlus-6F81F13B-8AC8-41E9-B259-536B0B9D9187.mp3",
+  nhac: "music/TikTokPlusPlus-6F81F13B-8AC8-41E9-B259-536B0B9D9187.mp3",
 
   // Tên hiện trên tab trình duyệt
   tenTab: "Cây Thông Neon",
