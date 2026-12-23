@@ -532,7 +532,7 @@
 
 <body class="awaiting-open">
   <canvas id="c"></canvas>
-  <dialog id="welcome" aria-labelledby="welcomeTitle">
+  <dialog id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
     <div class="panel">
       <h2 id="welcomeTitle">Một món quà Giáng Sinh</h2>
       <p id="welcomeHint">Bấm để mở thiệp và bật nhạc nhé ✨</p>
@@ -3270,7 +3270,14 @@ wish("Merry Christmas")
     const WISHES = (window.NOI_DUNG && Array.isArray(NOI_DUNG.chucKhiMoQua) && NOI_DUNG.chucKhiMoQua.length) ? NOI_DUNG.chucKhiMoQua
       : ['Chúc bạn một mùa Giáng Sinh thật ấm áp bên người thương ✨', 'Mong mọi điều ước của bạn sẽ thành hiện thực 🎄',
         'Bình an và hạnh phúc luôn ở bên bạn 💖', 'Năm mới an khang, vạn sự như ý ❄️', 'Cảm ơn vì đã ở bên nhau trong mùa đông này 🎁'];
-    $('welcome').showModal();
+    const welcome = $('welcome');
+    if (typeof welcome.showModal === 'function' && typeof welcome.close === 'function') {
+      welcome.showModal();
+    } else {
+      welcome.setAttribute('open', '');
+    }
+    $('openCard').focus();
+    welcome.addEventListener('cancel', e => e.preventDefault());
 
     function giftHit(px, py) {
       if (!tree || (performance.now() - t0) / 1000 < L0 + 1.4) return false;
@@ -3311,7 +3318,8 @@ wish("Merry Christmas")
     $('openCard').addEventListener('click', () => {
       replay();
       document.body.classList.remove('awaiting-open');
-      $('welcome').close();
+      if (typeof welcome.close === 'function') welcome.close();
+      else welcome.removeAttribute('open');
       playMusic();
       requestAnimationFrame(frame);
     });
